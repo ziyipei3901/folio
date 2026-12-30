@@ -1,35 +1,62 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# Ziyi Pei | Personal Portfolio
 
-## FOLIO
+An interactive personal portfolio website showcasing my education,
+professional experience, projects, skills, and interests.
 
-[Live Demo](https://ayushsingh.co.in/)
+## Live Website
 
-To cater to my goal of having my own portfolio website since 2016 🚀
+[Visit My Portfolio](https://ziyipei-01.netlify.app/)
 
-## How did I create this?
+## Features
 
-1. UI/UX is brainstormed using inspiration from winning portfolios from awwwards. High-fidelity mockup aggregating the ideas using Figma.
-2. This project uses React for simplicity to break down sections as components. Also uses next.js to achieve SSG. SVGs have been animated using CSS.
-3. Section scrolling and reveal animations uses GSAP. Card interactions use Tilt js. The timeline section was built using JS/SVGs and animated via GSAP.
-4. Optimised animations, layer management, repaints, and re-layouts using Chrome dev tools.
+- Personal introduction
+- Education and professional experience
+- Academic and personal projects
+- Interactive animations
+- Skills and contact information
+- Downloadable resume
 
-## How to run on local?
+## Technologies
 
-First, run the development server:
+- React
+- Next.js
+- TypeScript
+- SCSS
+- Tailwind CSS
+- GSAP
+- Git & GitHub
+- Netlify
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-## Forked Versions from Community
+## Build and Export
 
-Vue JS implemetation by sjtuli: [filio-vue](https://github.com/sjtuli/filio-vue)
-Same template with a slightly different flavor by shubh73: [devfolio](https://github.com/shubh73/devfolio)
+```bash
+npm run build
+./node_modules/.bin/next export
+```
 
-## A note on re-sharing
+The exported static website is deployed to Netlify.
 
-I have been refining the project using 7+ years of my learnings. While I appreciate the beauty of open source, due credits to the project will be appreciated if you plan to re-share the template. Copyright headers with author name should be included under the forked versions as well. Happy coding :)
+## Learning Experience
+
+Through this project, I practiced frontend development,
+Git version control, debugging, website customization,
+and static website deployment.
+
+## Credits and License
+
+Based on the open-source [Folio](https://github.com/ayush013/folio)
+project by Ayush Singh.
+
+Customized by Ziyi Pei.
+
+Licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
