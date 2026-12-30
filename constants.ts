@@ -8,7 +8,7 @@ export const METADATA = {
   title: "Ziyi Pei | Personal Portfolio",
   description:
     "Explore Ziyi Pei's education, professional experience, projects, and interests in business, data analytics, and artificial intelligence.",
-  siteUrl: "http://127.0.0.1:3000/",
+  siteUrl: "https://ziyipei-01.netlify.app/",
 };
 
 export const MENULINKS = [
