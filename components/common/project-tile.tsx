@@ -54,6 +54,29 @@ const ProjectTile = ({
           <p className="text-lg text-[#426382] mt-6">
             {project.description}
           </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+  {project.demoUrl && (
+    <a
+      href={project.demoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-[#216A9A] text-white rounded-lg px-4 py-2 text-sm hover:opacity-80"
+    >
+      Live Demo
+    </a>
+  )}
+
+  {project.sourceUrl && (
+    <a
+      href={project.sourceUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border border-[#216A9A] text-[#216A9A] rounded-lg px-4 py-2 text-sm hover:bg-white"
+    >
+      Source Code
+    </a>
+  )}
+</div>
         </div>
 
         <div className="flex flex-wrap gap-3">

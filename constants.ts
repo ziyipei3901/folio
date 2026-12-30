@@ -39,9 +39,19 @@ export interface IProject {
   description: string;
   gradient: [string, string];
   tech: string[];
+  demoUrl?: string;
+  sourceUrl?: string;
 }
 
 export const PROJECTS: IProject[] = [
+    {
+    name: "Daily Habit Tracker",
+    description: "Built an interactive habit-tracking web application from scratch, featuring daily progress tracking, habit management and persistent local storage.",
+    gradient: ["#D6EFFF", "#A6DBFF"],
+    tech: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+    demoUrl: "https://ziyi-habit-tracker.netlify.app/",
+    sourceUrl: "https://github.com/ziyipei3901/habit-tracker",
+  },
   {
     name: "E-Commerce Delivery Risk Analysis",
     description: "Analysing delivery delays using supply chain data and exploring predictive models for high-risk orders.",
@@ -49,7 +59,7 @@ export const PROJECTS: IProject[] = [
     tech: ["SAS", "Data Analysis", "Supply Chain"],
   },
   {
-    name: "Requirements Management System",
+    name: "Requirements Manasgement System",
     description: "Designing a requirements management system with prioritisation, iteration planning and dashboard features.",
     gradient: ["#E1EEFF", "#B9CEFF"],
     tech: ["Systems Analysis", "UML", "System Design"],
