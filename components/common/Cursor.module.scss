@@ -6,13 +6,13 @@
 
 .cursor {
   border-radius: 100%;
-  mix-blend-mode: difference;
+  background: #115D93;
 }
 
 .cursorFollower {
   border-radius: 100%;
   left: -0.5rem;
   top: -0.5rem;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(55, 170, 238, 0.22);
   will-change: transform;
 }

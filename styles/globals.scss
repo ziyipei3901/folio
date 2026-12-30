@@ -29,7 +29,9 @@
 }
 
 body {
-  @apply bg-gray-900 text-white overflow-x-hidden;
+  @apply overflow-x-hidden;
+  background: #F6FBFF;
+  color: #163656;
   cursor: none;
 }
 
@@ -57,7 +59,7 @@ html {
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 ::-moz-selection {
@@ -156,10 +158,10 @@ a {
       border-radius: 50%;
       transition: all 0.4s ease;
       backface-visibility: hidden;
-      background: rgba(0, 0, 0, 0.5);
-      @supports not (backdrop-filter: blur(1px)) {
-        background: rgba(0, 0, 0, 0.8);
-      }
+      background: rgba(234, 247, 255, 0.92);
+@supports not (backdrop-filter: blur(1px)) {
+  background: #D6EFFF;
+}
 
       > div {
         max-width: 90vw;
@@ -169,12 +171,12 @@ a {
         li {
           a {
             background: linear-gradient(
-              90deg,
-              #ffffff 0%,
-              #ffffff 50%,
-              #6dd5ed 51%,
-              #2193b0 100%
-            );
+  90deg,
+  #163656 0%,
+  #163656 50%,
+  #09649E 51%,
+  #3259AE 100%
+);
             background-size: 200% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -198,12 +200,13 @@ a {
     transform-origin: left;
     will-change: transform;
     transform: scaleX(0);
-    @apply w-full bg-white;
+   @apply w-full;
+background: linear-gradient(90deg, #2288CC, #42AFF5, #58CCE1);
   }
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+  background: linear-gradient(90deg, #09649E 0%, #3259AE 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -211,10 +214,10 @@ a {
 .text-strong {
   background: linear-gradient(
     90deg,
-    #ffffff 0%,
-    #ffffff 50%,
-    #6dd5ed 51%,
-    #2193b0 100%
+    #163656 0%,
+    #163656 50%,
+    #09649E 51%,
+    #3259AE 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -228,16 +231,24 @@ a {
 .skill {
   padding-right: 1.25rem !important;
   padding-bottom: 1.25rem !important;
+  filter: grayscale(1) invert(1) sepia(1)
+    saturate(3) hue-rotate(170deg) contrast(0.86);
+}
+.skill {
+  transition: transform 0.3s ease;
+}
+
+.skill:hover {
+  transform: translateY(-5px);
 }
 
 footer {
   background: url("/footer-bg.svg"),
     linear-gradient(
-      153.86deg,
-      #02494c 0%,
-      #016877 15.69%,
-      #0d576d 48.9%,
-      #004865 95.52%
+      145deg,
+      #E0F6FF 0%,
+      #B7E3FF 55%,
+      #C9E0FF 100%
     );
 }
 
@@ -246,5 +257,53 @@ footer {
 }
 
 .section-title-sm {
-  @apply uppercase tracking-widest text-gray-200 text-sm;
+  @apply uppercase tracking-widest text-sm;
+  color: #426382;
+}
+
+.hero-bg {
+  [stroke="#fff"] {
+    stroke: #377EAE;
+  }
+
+  [fill="#111827"] {
+    fill: #C5E7FF;
+  }
+
+  [fill="#BFF4FF"] {
+    fill: #53A5D8;
+  }
+
+  [fill="#E3E8E8"] {
+    fill: #85B8DB;
+  }
+
+  #Shape {
+    fill: #559ACA;
+  }
+
+  #Path_2 {
+    fill: #FBFEFF;
+  }
+
+  #Shape_2,
+  #Rectangle_3,
+  #Rectangle_5,
+  #Rectangle_7,
+  #Rectangle_62,
+  #Rectangle_63 {
+    fill: #2689CE;
+  }
+
+  #Vector_50 {
+    fill: #559FDE;
+  }
+
+  #Vector_63 {
+    fill: #163656;
+  }
+
+  #Path_9 > path[fill="#fff"] {
+    fill: #377EAE;
+  }
 }

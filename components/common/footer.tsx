@@ -4,9 +4,7 @@
 // This file is licensed under the MIT License.
 // License text available at https://opensource.org/licenses/MIT
 
-import { EMAIL, MENULINKS, SOCIAL_LINKS } from "../../constants";
-import Image from "next/image";
-import Button, { ButtonTypes } from "./button";
+import { EMAIL, SOCIAL_LINKS } from "../../constants";
 
 const Footer = () => {
   const renderSocialIcons = (): React.ReactNode => {
@@ -18,46 +16,49 @@ const Footer = () => {
         rel="noreferrer"
         target="_blank"
       >
-        <Image src={`/social/${el}.svg`} alt={el} width={40} height={40} />
+        <img src={`/social/${el}.svg`} alt={el} width={40} height={40} />
       </a>
     ));
   };
 
   const renderFooterContent = (): React.ReactNode => (
-    <>
-      <h1 className="font-medium text-3xl md:text-4xl text-center">
-        Connect with me on social media.
-      </h1>
-      <div className="flex mt-8">{renderSocialIcons()}</div>
-      <div className="flex mt-8">
-        <Button
-          classes="mr-3"
-          type={ButtonTypes.OUTLINE}
-          name="Resume"
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-          href="/Ayush_Resume.pdf"
-        ></Button>
-        <Button
-          classes="ml-3"
-          type={ButtonTypes.WHITE}
-          name="Let's Talk"
-          href={SOCIAL_LINKS.topmate}
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-        ></Button>
-      </div>
-      <h2 className="text-center text-sm sm:text-base mt-8">
-        Designed and Developed with ❤️ by Ayush
-      </h2>
-    </>
-  );
+  <>
+    <h1 className="font-medium text-3xl md:text-4xl text-center">
+      Let&apos;s Connect
+    </h1>
 
-  const { ref: footerRef } = MENULINKS[4];
+    <p className="text-[#426382] text-lg text-center mt-4">
+      Open to new opportunities and meaningful collaboration.
+    </p>
+
+    <div className="flex flex-wrap justify-center gap-4 mt-6">
+  <a
+    href={`mailto:${EMAIL}`}
+    className="link bg-[#115D93] text-white px-8 py-3 rounded-xl hover:opacity-80 transition duration-300"
+  >
+    Email Me
+  </a>
+
+  <a
+    href="/Ziyi_Pei_Resume.pdf"
+    download
+    className="link border-2 border-[#115D93] text-[#115D93] px-8 py-3 rounded-xl hover:bg-[#F6FBFF] transition duration-300"
+  >
+    Download CV
+  </a>
+
+</div>
+    <p className="text-[#426382] mt-3">{EMAIL}</p>
+
+    <div className="flex mt-8">{renderSocialIcons()}</div>
+
+    <p className="text-center text-sm mt-8">
+      Original template by Ayush Singh · Customized by Ziyi Pei
+    </p>
+  </>
+);
+
+  const footerRef = "contact";
 
   return (
     <footer

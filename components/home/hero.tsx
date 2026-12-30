@@ -4,10 +4,9 @@
 // This file is licensed under the MIT License.
 // License text available at https://opensource.org/licenses/MIT
 
-import { EMAIL, MENULINKS, SOCIAL_LINKS, TYPED_STRINGS } from "../../constants";
+import { MENULINKS, SOCIAL_LINKS, TYPED_STRINGS } from "../../constants";
 import React, { MutableRefObject, useEffect, useRef } from "react";
 import Typed from "typed.js";
-import Image from "next/image";
 import { gsap, Linear } from "gsap";
 import Button, { ButtonTypes } from "../common/button";
 import HeroImage from "./hero-image";
@@ -33,7 +32,7 @@ const HeroSection = React.memo(() => {
       strings: TYPED_STRINGS,
       typeSpeed: 50,
       backSpeed: 50,
-      backDelay: 8000,
+      backDelay: 3000,
       loop: true,
     });
   };
@@ -57,7 +56,7 @@ const HeroSection = React.memo(() => {
     const typed = initTypeAnimation(typedSpanElement);
     initRevealAnimation(targetSection);
 
-    return typed.destroy;
+    return () => typed.destroy();
   }, [typedSpanElement, targetSection]);
 
   const renderBackgroundImage = (): React.ReactNode => (
@@ -75,7 +74,7 @@ const HeroSection = React.memo(() => {
         rel="noreferrer"
         target="_blank"
       >
-        <Image src={`/social/${el}.svg`} alt={el} width={40} height={40} />
+        <img src={`/social/${el}.svg`} alt={el} width={40} height={40} />
       </a>
     ));
 
@@ -83,7 +82,7 @@ const HeroSection = React.memo(() => {
     <div className={HERO_STYLES.CONTENT}>
       <div className="md:mb-4 mb-2">
         <h2 className="text-4xl seq">Hello 👋🏻</h2>
-        <h1 className="text-3xl seq">I am Ayush Singh</h1>
+        <h1 className="text-3xl seq">I am Ziyi Pei</h1>
       </div>
       <p className="mb-4">
         <span className={HERO_STYLES.TYPED_SPAN} ref={typedSpanElement}></span>
@@ -93,28 +92,20 @@ const HeroSection = React.memo(() => {
         <Button
           classes="mr-3"
           type={ButtonTypes.OUTLINE}
-          name="Resume"
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-          href="/Ayush_Resume.pdf"
-        ></Button>
+          name="Projects"
+          href="#works"
+        />
         <Button
           classes="ml-3"
           type={ButtonTypes.PRIMARY}
-          name="Let's Talk"
-          href={SOCIAL_LINKS.topmate}
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-        ></Button>
+          name="Contact"
+          href="#contact"
+        />
       </div>
     </div>
   );
 
-  const { ref: heroSectionRef } = MENULINKS[0];
+  const heroSectionRef = "home";
 
   return (
     <section

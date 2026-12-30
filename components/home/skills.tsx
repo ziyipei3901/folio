@@ -5,7 +5,6 @@
 // License text available at https://opensource.org/licenses/MIT
 
 import { MENULINKS, SKILLS } from "../../constants";
-import Image from "next/image";
 import { MutableRefObject, useEffect, useRef, useState } from "react";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -51,8 +50,7 @@ const SkillsSection = () => {
       <p className="section-title-sm seq">SKILLS</p>
       <h1 className="section-heading seq mt-2">My Skills</h1>
       <h2 className="text-2xl md:max-w-2xl w-full seq mt-2">
-        I like to take responsibility to craft aesthetic user experience using
-        modern frontend architecture.{" "}
+        Combining business knowledge, analytical skills, and a growing interest in technology.
       </h2>
     </div>
   );
@@ -60,7 +58,7 @@ const SkillsSection = () => {
   const renderBackgroundPattern = (): React.ReactNode => (
     <>
       <div className="absolute right-0 -bottom-1/3 w-1/5 max-w-xs md:flex hidden justify-end">
-        <Image
+        <img
           src="/pattern-r.svg"
           loading="lazy"
           height={700}
@@ -69,7 +67,7 @@ const SkillsSection = () => {
         />
       </div>
       <div className="absolute left-0 -bottom-3.5 w-1/12 max-w-xs md:block hidden">
-        <Image
+        <img
           src="/pattern-l.svg"
           loading="lazy"
           height={335}
@@ -92,40 +90,45 @@ const SkillsSection = () => {
         }`}
       >
         {skills.map((skill) => (
-          <Image
-            key={skill}
-            src={`/skills/${skill}.svg`}
-            alt={skill}
-            width={76}
-            height={76}
-            className="skill"
-          />
-        ))}
+  <span
+    key={skill}
+    className="bg-[#F6FBFF] text-[#115D93] border border-[#A6D6F5] rounded-full px-5 py-3 mr-3 mb-3 transform hover:-translate-y-1 transition duration-300"
+  >
+    {skill}
+  </span>
+))}
       </div>
     </>
   );
 
-  return (
+    return (
     <section className="relative">
       {renderBackgroundPattern()}
+
       <div
         className={SKILL_STYLES.SECTION}
-        id={MENULINKS[2].ref}
+        id="skills"
         ref={targetSection}
       >
         <div className="flex flex-col skills-wrapper">
           {renderSectionTitle()}
-          <div className="mt-10">
-            {renderSkillColumn("FRONTEND DEVELOPMENT", SKILLS.frontend)}
-          </div>
-          <div className="flex flex-wrap mt-10">
-            <div className="mr-6 mb-6">
-              {renderSkillColumn(
-                "User Interface, User Experience Design",
-                SKILLS.userInterface
-              )}
+
+          <div className="grid md:grid-cols-2 gap-8 mt-10">
+            <div>
+              {renderSkillColumn("Data & Analytics", SKILLS.data)}
             </div>
-            <div>{renderSkillColumn("Other Skills", SKILLS.other)}</div>
+
+            <div>
+              {renderSkillColumn("Business & Research", SKILLS.business)}
+            </div>
+
+            <div>
+              {renderSkillColumn("Digital Tools", SKILLS.digital)}
+            </div>
+
+            <div>
+              {renderSkillColumn("Languages", SKILLS.languages)}
+            </div>
           </div>
         </div>
       </div>

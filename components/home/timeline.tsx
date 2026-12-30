@@ -15,13 +15,12 @@ import {
   TIMELINE,
   TimelineNodeV2,
 } from "../../constants";
-import Image from "next/image";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { IDesktop, isSmallScreen } from "pages";
 
-const svgColor = "#9CA3AF";
-const animColor = "#FCD34D";
+const svgColor = "#87BCE0";
+const animColor = "#087FCA";
 const separation = 450;
 const strokeWidth = 2;
 const leftBranchX = 13;
@@ -117,7 +116,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   };
 
   const getDotString = (x: number, y: number) => {
-    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#111827' x=${
+    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#D6EFFF' x=${
       x - dotSize / 2
     } y=${
       y - dotSize / 2
@@ -168,7 +167,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
       ? `<img src='${image}' class='h-8 mb-2' loading='lazy' width='100' height='32' alt='${image}' />`
       : "";
     const subtitleString = subtitle
-      ? `<p class='text-xl mt-2 text-gray-200 font-medium tracking-wide'>${subtitle}</p>`
+      ? `<p class='text-xl mt-2 text-[#426382] font-medium tracking-wide'>${subtitle}</p>`
       : "";
 
     return `<foreignObject x=${foreignObjectX} y=${foreignObjectY} width=${foreignObjectWidth} 
@@ -460,29 +459,39 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
 
   const renderSlides = (): React.ReactNode => (
     <div
-      className="max-w-full h-96 shadow-xl bg-gray-800 rounded-2xl overflow-hidden"
+      className="w-full max-w-full h-96 shadow-xl bg-blue-100 rounded-2xl overflow-hidden"
       ref={screenContainer}
     >
-      <Image
-        className="w-full h-8"
-        src="/timeline/title-bar.svg"
-        alt="Title bar"
-        width={644}
-        height={34}
-      />
-      <div className="relative h-full w-full -mt-2">
+      <div className="w-full h-8 flex items-center px-4 bg-[#BDE3FA] text-[#115D93] text-sm font-medium">
+  Professional Experience
+</div>
+     <div className="relative w-full" style={{ height: "calc(100% - 2rem)" }}>
         <div className="absolute top-0 left-0 h-full w-full">
-          {svgCheckpointItems.map((item, index) => (
-            <Image
-              className={`w-full absolute top-0 object-cover slide-${
-                index + 1
-              }`}
-              src={(item as CheckpointNode).slideImage || ""}
-              key={`${(item as CheckpointNode).title}-${index}`}
-              alt="Timeline"
-              layout="fill"
-            />
-          ))}
+          {svgCheckpointItems.map((item, index) => {
+  const checkpoint = item as CheckpointNode;
+
+  return (
+    <div
+      key={`${checkpoint.title}-${index}`}
+      className={`absolute inset-0 bg-[#F6FBFF] p-8 flex flex-col justify-center slide-${index + 1}`}
+      style={{ opacity: index === 0 ? 1 : 0 }}
+    >
+      <h3 className="text-2xl font-bold text-[#115D93]">
+        {checkpoint.title}
+      </h3>
+
+      <p className="text-[#426382] mt-3">
+        {checkpoint.subtitle}
+      </p>
+
+      <ul className="list-disc pl-5 mt-5 space-y-3">
+        {checkpoint.details?.map((detail) => (
+          <li key={detail}>{detail}</li>
+        ))}
+      </ul>
+    </div>
+  );
+})}
         </div>
       </div>
     </div>
@@ -501,9 +510,9 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   const renderSectionTitle = (): React.ReactNode => (
     <div className="flex flex-col">
       <p className="section-title-sm seq">MILESTONES</p>
-      <h1 className="section-heading seq mt-2">Timeline</h1>
+      <h1 className="section-heading seq mt-2">Experience</h1>
       <h2 className="text-2xl md:max-w-2xl w-full seq mt-2">
-        A quick recap of proud moments
+        My professional journey and internship experience.
       </h2>
     </div>
   );
@@ -511,7 +520,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   return (
     <section
       className="w-full relative select-none min-h-screen section-container py-8 flex flex-col justify-center"
-      id={MENULINKS[3].ref}
+      id="timeline"
     >
       {renderSectionTitle()}
       <div className="grid grid-cols-12 gap-4 mt-20">

@@ -5,10 +5,13 @@
 // License text available at https://opensource.org/licenses/MIT
 
 .primary {
-  @apply text-gray-900;
-
-  background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 50%, #2193b0 100%),
-    linear-gradient(0deg, #ffffff, #ffffff);
+  color: #163656;
+  background: linear-gradient(
+    90deg,
+    #72C8FF 0%,
+    #A8E8FF 50%,
+    #72C8FF 100%
+  );
   background-size: 200% 100%;
 
   &:hover {
@@ -17,10 +20,12 @@
 }
 
 .outline {
-  @apply border-white border-2;
+  border: 2px solid #398DC5;
+  color: #115D93;
+  background: #F6FBFF;
 
   &:hover {
-    @apply bg-white text-gray-900 opacity-90;
+    background: #B7E3FF;
   }
 }
 

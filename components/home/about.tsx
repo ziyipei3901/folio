@@ -24,21 +24,21 @@ const AboutSection = () => {
     timeline
       .fromTo(
         quoteRef.current.querySelector(".about-1"),
-        { opacity: 0.2 },
+        { opacity: 0.64 },
         { opacity: 1 }
       )
       .to(quoteRef.current.querySelector(".about-1"), {
-        opacity: 0.2,
+        opacity: 0.64,
         delay: 0.5,
       })
       .fromTo(
         quoteRef.current.querySelector(".about-2"),
-        { opacity: 0.2 },
+        { opacity: 0.64 },
         { opacity: 1 },
         "<"
       )
       .to(quoteRef.current.querySelector(".about-2"), {
-        opacity: 0.2,
+        opacity: 0.64,
         delay: 1,
       });
 
@@ -63,32 +63,32 @@ const AboutSection = () => {
   }, [quoteRef, targetSection]);
 
   const renderQuotes = (): React.ReactNode => (
-    <h1 ref={quoteRef} className="font-medium text-3xl sm:text-4xl md:text-6xl">
+    <h1 ref={quoteRef} className="font-medium text-2xl sm:text-3xl md:text-4xl">
       <span
         className={`about-1 leading-tight ${
           willChange ? "will-change-opacity" : ""
         }`}
       >
-        I am a passionate UI Engineer who bridges the gap between development
-        and design.{" "}
+        I study Business Information Systems at City University of Hong Kong.{" "}
       </span>
       <span
         className={`about-2 leading-tight ${
           willChange ? "will-change-opacity" : ""
         }`}
       >
-        I take responsibility to craft a good user experience using modern
-        frontend architecture.
+        I am passionate about exploring the intersection of business, data analytics, artificial intelligence, and investment research.
       </span>
     </h1>
   );
 
   return (
     <section
-      className={`tall:pt-20 tall:pb-16 pt-40 pb-24 w-full relative select-none section-container`}
-      ref={targetSection}
-    >
-      {renderQuotes()}
+  id="about"
+  className={`tall:pt-20 tall:pb-16 pt-40 pb-24 w-full relative select-none section-container`}
+  ref={targetSection}
+>
+      <p className="section-title-sm">INTRODUCTION</p>
+<h2 className="section-heading mt-2 mb-8">About Me</h2>{renderQuotes()}
     </section>
   );
 };

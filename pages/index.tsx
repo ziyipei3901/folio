@@ -24,7 +24,7 @@ import Footer from "@/components/common/footer";
 import TimelineSection from "@/components/home/timeline";
 import Scripts from "@/components/common/scripts";
 import AboutSection from "@/components/home/about";
-
+import EducationSection from "@/components/home/education";
 const DEBOUNCE_TIME = 100;
 
 export const isSmallScreen = (): boolean => document.body.clientWidth < 767;
@@ -65,7 +65,7 @@ export default function Home() {
   }, [timer]);
 
   const renderBackdrop = (): React.ReactNode => (
-    <div className="fixed top-0 left-0 h-screen w-screen bg-gray-900 -z-1"></div>
+    <div className="fixed top-0 left-0 h-screen w-screen bg-[#D6EFFF] -z-1"></div>
   );
 
   return (
@@ -80,15 +80,16 @@ export default function Home() {
         <main className="flex-col flex">
           {renderBackdrop()}
           <HeroSection />
-          <AboutSection />
-          <ProjectsSection isDesktop={isDesktop} />
-          <QuoteSection />
-          <SkillsSection />
-          <TimelineSection isDesktop={isDesktop} />
-          <CollaborationSection />
-          <Footer />
+<AboutSection />
+<EducationSection />
+<TimelineSection isDesktop={isDesktop} />
+<ProjectsSection isDesktop={isDesktop} />
+<QuoteSection />
+<SkillsSection />
+<CollaborationSection />
+<Footer />
         </main>
-        <Scripts />
+        {/* <Scripts /> */}
       </Layout>
     </>
   );

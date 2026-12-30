@@ -131,8 +131,7 @@ const ProjectsSection = ({ isDesktop }: IDesktop) => {
       <p className="section-title-sm seq">PROJECTS</p>
       <h1 className="section-heading seq mt-2">My Works</h1>
       <h2 className="text-2xl md:max-w-3xl w-full seq max-w-sm mt-2">
-        I have contributed in over 20+ projects ranging from Frontend
-        development, UI/UX design, Open Source, and Motion Graphics
+       Selected academic projects and hands-on work in business, data analytics, and technology.
       </h2>
     </div>
   );
@@ -146,7 +145,7 @@ const ProjectsSection = ({ isDesktop }: IDesktop) => {
       ></ProjectTile>
     ));
 
-  const { ref: projectsSectionRef } = MENULINKS[1];
+  const projectsSectionRef = "works";
 
   return (
     <section
